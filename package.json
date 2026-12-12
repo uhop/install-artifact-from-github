@@ -51,9 +51,9 @@
     ]
   },
   "devDependencies": {
-    "prettier": "^3.9.6",
-    "tape-six": "^1.16.4",
+    "prettier": "^3.10.2",
+    "tape-six": "^1.18.1",
     "typescript": "^7.0.2",
-    "@types/node": "^26.5.0"
+    "@types/node": "^26.6.12"
   }
 }
