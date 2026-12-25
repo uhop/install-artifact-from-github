@@ -74,7 +74,7 @@ See [Verifying artifacts](https://github.com/uhop/install-artifact-from-github/w
 
 ## npm 12: install scripts require approval
 
-Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts by default &mdash; and `install-from-cache` runs as your package's `install` script. Users of your addon have to approve it once (`npm approve-scripts <your-package>`), or neither the prebuilt download nor the `node-gyp` fallback will run. Document that step in your install instructions. See [NPM 12 and install scripts](https://github.com/uhop/install-artifact-from-github/wiki/NPM-12-and-install-scripts) for the full story.
+Starting with npm 12 (July 2026), npm does not run dependency lifecycle scripts by default &mdash; and `install-from-cache` runs as your package's `install` script. Unless your users allow your addon, `npm install <your-package>` succeeds with a warning, but neither the prebuilt download nor the `node-gyp` fallback runs, and the addon has no binary. They can allow it before installing (`npm pkg set allowScripts.<your-package>=true --json`), or run `npm approve-scripts <your-package>` and then `npm rebuild <your-package>` afterward. Document that step in your install instructions. See [NPM 12 and install scripts](https://github.com/uhop/install-artifact-from-github/wiki/NPM-12-and-install-scripts) for the full story.
 
 ## Documentation
 

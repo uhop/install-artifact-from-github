@@ -170,9 +170,9 @@ With `--skip-path` the `/${owner}/${repo}/releases/download` segment is dropped;
 
 ## npm 12 and install scripts (July 2026)
 
-npm 12 stops running `preinstall` / `install` / `postinstall` scripts of dependencies by default (opt-in warnings since npm 11.16, February–May 2026). `install-from-cache` runs as the consuming addon's `install` script, so under npm 12 defaults a plain `npm install <addon>` runs neither the prebuilt download nor the `node-gyp` fallback — the addon ends up without a binary.
+npm 12 stops running `preinstall` / `install` / `postinstall` scripts of dependencies by default (opt-in warnings since npm 11.16, February–May 2026). `install-from-cache` runs as the consuming addon's `install` script, so under npm 12 defaults a plain `npm install <addon>` exits 0 with a warning but runs neither the prebuilt download nor the `node-gyp` fallback — the addon ends up without a binary, and loading it throws. (`ESTRICTALLOWSCRIPTS` appears only with npm's `strict-allow-scripts` setting on; it is off by default.)
 
-What end users must do (once per addon):
+What end users must do:
 
 ```bash
 npm install <addon>          # npm reports the addon's scripts were not run
@@ -180,7 +180,7 @@ npm approve-scripts <addon>  # writes a version-pinned allowScripts entry to pac
 npm rebuild <addon>          # runs the addon's install script
 ```
 
-Or pre-approve before installing: add `"allowScripts": {"<addon>": true}` to the consuming project's `package.json`. Approvals are version-pinned by default (`<addon>@1.2.3`); `npm approve-scripts --no-allow-scripts-pin <addon>` approves all versions. `npm approve-scripts --allow-scripts-pending` lists packages awaiting review.
+Or pre-approve before installing: add `"allowScripts": {"<addon>": true}` to the consuming project's `package.json`. `npm approve-scripts` pins the approval to the installed version by default (`<addon>@1.2.3`), so an update leaves the addon without its binary until the approval and the rebuild are repeated; `npm approve-scripts --no-allow-scripts-pin <addon>` approves all versions. `npm approve-scripts --allow-scripts-pending` lists packages awaiting review.
 
 What addon authors should do: document the approval step in the addon's install instructions; consider mentioning it in a `postinstall`-adjacent README section. Nothing in this package can bypass the gate — it is a consumer-side security decision.
 

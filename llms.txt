@@ -61,7 +61,7 @@ Recommended wiring: `"prepublishOnly": "hash-github-cache --write"` so a plain `
 
 ## npm 12 note (July 2026)
 
-npm 12 disables dependency lifecycle scripts by default, and `install-from-cache` runs as the consumer's `install` script. End users must approve the consuming addon once: `npm approve-scripts <addon>` (writes a version-pinned `allowScripts` entry to their package.json; available since npm 11.16). Without approval neither the prebuilt download nor the `node-gyp` fallback runs.
+npm 12 disables dependency lifecycle scripts by default, and `install-from-cache` runs as the consumer's `install` script. End users must allow the consuming addon: `npm pkg set allowScripts.<addon>=true --json` before installing, or `npm approve-scripts <addon>` and then `npm rebuild <addon>` afterward (`approve-scripts` is available since npm 11.16 and writes a version-pinned `allowScripts` entry to their package.json, so an update needs both commands again). Without approval the install succeeds with a warning, but neither the prebuilt download nor the `node-gyp` fallback runs, and the addon has no binary.
 
 ## Documentation
 
